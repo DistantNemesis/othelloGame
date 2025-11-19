@@ -95,13 +95,21 @@ public class OthelloGUI implements Observer {
 		GridPane menu = new GridPane();
 		Button undoBtn = new Button("Undo");
 		Button redoBtn = new Button("Redo");
+		
 		Button newGameBtn = new Button("New Game");
 		Button resetBtn = new Button("Reset");
 		
+		Button loadBtn = new Button ("Load Game");
+		Button saveBtn = new Button ("Save Game");
+		
 		undoBtn.setOnAction(e -> oc.undo());
 		redoBtn.setOnAction(e -> oc.redo());
+		
 		resetBtn.setOnAction(e -> oc.reset());
 		newGameBtn.setOnAction(e -> goBackToMenu());
+		
+		saveBtn.setOnAction(e -> oc.saveGame());
+		loadBtn.setOnAction(e -> oc.loadGame());
 		
 		menu.add(p1points,  0, 0);
 		menu.add(p2points,  0, 1);
@@ -109,6 +117,8 @@ public class OthelloGUI implements Observer {
 		menu.add(redoBtn, 1, 1);
 		menu.add(resetBtn, 2, 0);
 		menu.add(newGameBtn, 2, 1);
+		menu.add(saveBtn, 3, 0);
+		menu.add(loadBtn, 3, 1);
 		menu.setHgap(10);
 
 		root.getChildren().add(vbox);
@@ -121,6 +131,7 @@ public class OthelloGUI implements Observer {
 		vbox2.setAlignment(Pos.CENTER);
 		
 		root.getChildren().add(vbox2);
+		oc.setGUI(this);
 	}
 	
 	public VBox getRoot() { return this.root;

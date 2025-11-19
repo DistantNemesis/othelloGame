@@ -282,7 +282,30 @@ public class OthelloBoard {
 		this.accept(visitor);
 		return visitor.getCount();
 	}
-
+	
+	public String gameSaveToString(char player) {
+	    StringBuilder sb = new StringBuilder();
+	    sb.append(String.valueOf(player)).append("\n");
+	    for (int r = 0; r < dim; r++) {
+	        for (int c = 0; c < dim; c++) {
+	            sb.append(board[r][c]);
+	        }
+	        sb.append("\n");
+	    }
+	    return sb.toString();
+	}
+	
+	public char loadGameFromString(String game) {
+	    String[] lines = game.split("\n");
+	    char player = lines[0].charAt(0);
+	    for(int r = 0; r < dim; r++) {
+	    	for (int c = 0; c < dim; c++) {
+	    		board[r][c] = lines[r + 1].charAt(c);
+	    	}
+	    }
+	    return player;
+	}
+	
 	/**
 	 * A quick test of OthelloBoard. Output is on assignment page.
 	 * 

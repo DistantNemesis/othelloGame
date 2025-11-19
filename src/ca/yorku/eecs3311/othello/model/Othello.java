@@ -1,5 +1,9 @@
 package ca.yorku.eecs3311.othello.model;
 import ca.yorku.eecs3311.util.*;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Random;
 
 /**
@@ -52,6 +56,21 @@ public class Othello extends Observable {
 		this.notifyObservers();
 	}
 	
+	/** Return the othello board saved as an easily parsable string.
+	 * 
+	 */
+	public String saveGame()  {
+		return this.board.gameSaveToString(this.getWhosTurn());
+	}
+	
+	/** Load the othello board from a string.
+	 * 
+	 * @param game
+	 */
+	public void loadGame(String game) {
+		this.setWhosTurn(this.board.loadGameFromString(game));
+		this.notifyObservers();
+	}
 	/** Set the current player with the provided player reference.
 	 * 
 	 * @param player char
@@ -69,7 +88,8 @@ public class Othello extends Observable {
 	public char getToken(int row, int col) {
 		return this.board.get(row, col);
 	}
-
+	
+	
 	/**
 	 * Attempt to make a move for P1 or P2 (depending on whos turn it is) at
 	 * position row, col. A side effect of this method is modification of whos turn
